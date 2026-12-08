@@ -1,20 +1,21 @@
 # Support Vector Machines (SVM)
 
-Customer purchase classification using two support vector machine configurations. The radial basis function (RBF) kernel and a fifth-degree polynomial kernel are used to examine nonlinear decision boundaries in age and estimated salary.
+Two support vector classifiers explore nonlinear decision boundaries for customer purchase decisions. One uses a radial basis function (RBF) kernel and the other a fifth-degree polynomial kernel.
 
 ## Data and evaluation
 
-The `Social_Network_Ads.csv` dataset contains 400 observations, split into 300 training and 100 test records. The target is `Purchased` (0 or 1).
+The included `Social_Network_Ads.csv` contains 400 records. Age and estimated salary are the inputs; `Purchased` is the binary target.
 
-The scripts report accuracy, error rate, class-0 precision and recall, and ten-fold cross-validation accuracy. Training and test decision regions are plotted with Matplotlib.
+The data is split into 300 training and 100 test observations using a stratified split. Feature scaling is fitted within the model pipeline, including independently in each cross-validation fold. Ten-fold stratified cross-validation uses only the training set. The held-out test set is used to report accuracy, error rate, purchase-class precision and recall, and the confusion matrix.
 
 ## Usage
 
 ```bash
-python -m pip install numpy pandas matplotlib scikit-learn
-cd "svm"
-python "SVM.py"
-python "Kernel SVM.py"
+python -m pip install -r requirements.txt
+python "svm/SVM.py"
+python "svm/Kernel SVM.py"
 ```
 
-*June 2022 | Machine learning fundamentals. The historical code standardises features before the split, so its evaluation is exploratory rather than an independent performance estimate.*
+The scripts print evaluation metrics and display training and test decision regions in the original feature units.
+
+Run `python -m unittest -v` to check the evaluation and plots.
